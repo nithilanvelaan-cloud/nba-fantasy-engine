@@ -8,6 +8,58 @@ moves, with the reasons behind each one.
 **It never changes your team.** No adding, dropping, lineup setting or trading.
 The only POST sent to a fantasy site is Yahoo's sign-in token request.
 
+## Quick Start for Beginners
+
+No coding needed. You need Google Chrome, an internet connection, and
+[Python 3.12](https://www.python.org/downloads/release/python-31210/) (on the
+page, scroll to **Files** and pick the macOS or Windows installer). Macs that
+already have Python 3.9 or newer work too, with fewer features (see below).
+On Windows, tick **Add python.exe to PATH** while installing.
+
+1. **Download:** on this GitHub page, click the green **Code** button, then
+   **Download ZIP**. Unzip it (double-click on Mac; right-click, **Extract All**
+   on Windows).
+2. **Start the server:** open the unzipped folder and double-click
+   **`start.command`** (Mac) or **`start.bat`** (Windows). The first run takes a
+   few minutes. **Leave that window open** while you use the extension.
+3. **Add the extension:** in Chrome, type `chrome://extensions` in the address
+   bar, turn on **Developer mode** (top right), click **Load unpacked**, and
+   choose the `extension` folder inside the unzipped folder.
+4. **Use it:** open your league on ESPN, Sleeper or Yahoo and click the
+   extension's icon (under the puzzle-piece button in Chrome's toolbar).
+
+Next time, just do step 2. Keep the folder where it is, or Chrome loses the
+extension.
+
+**Privacy:** never send anyone your ESPN cookies (`espn_s2`, `SWID`) or your
+league ID, and don't post screenshots that show them. The cookies work like your
+password. You never need to type them in: sign in to ESPN in Chrome as usual.
+
+### Troubleshooting
+
+- **Mac says `start.command` can't be opened** (first time only): click **Done**,
+  open **System Settings**, **Privacy & Security**, scroll down, click
+  **Open Anyway**, then double-click it again. On older macOS, right-click the
+  file and choose **Open**. If Terminal asks to access your Downloads folder,
+  click **Allow**.
+- **Mac says you don't have permission to run it:** open Terminal, type `bash `
+  (with a space), drag `start.command` into the window, and press Return.
+- **Windows shows "Windows protected your PC":** click **More info**, then
+  **Run anyway**.
+- **The panel can't reach the server:** check that the starter window is still
+  open.
+
+### Which Python?
+
+| Python | What you get |
+| --- | --- |
+| 3.12 or 3.13 | Everything |
+| 3.10 or 3.11 | No floor/median/ceiling projections |
+| 3.9 | No floor/median/ceiling projections, and no Yahoo leagues |
+
+To switch, install the newer Python, delete the hidden `.venv` folder (in Finder,
+press Command + Shift + . to see it), and run the starter again.
+
 ## What it does
 
 - **Shot quality:** estimates the chance an average NBA shooter makes each shot,
@@ -92,9 +144,10 @@ Trained on 2025-26 shots (144,917) and tested on 2026-27 shots it never saw
 | 2-pointer vs 3-pointer average | 0.2402 | 0.6732 |
 | **XGBoost** | **0.2245** | **0.6383** |
 
-## Quickstart
+## Developer setup
 
-Needs Python 3.12. On a Mac, if `xgboost` won't import, run `brew install libomp`.
+Python 3.9 to 3.13 (3.12 recommended). On a Mac, if `xgboost` won't import, run
+`brew install libomp` (`start.command` handles this without Homebrew).
 
 ```bash
 python3.12 -m venv .venv

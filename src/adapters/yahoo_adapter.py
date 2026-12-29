@@ -18,7 +18,11 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 import requests
-from yfpy.query import YahooFantasySportsQuery
+
+try:
+    from yfpy.query import YahooFantasySportsQuery
+except ImportError:  # not installed on Python 3.9: everything except Yahoo still works
+    YahooFantasySportsQuery = object
 
 from src.adapters.base import (
     CACHE_DIR, POSITIONS, ROOT, LeagueContext, Matchup, Player, Result, ScoringSettings,
@@ -44,6 +48,8 @@ SETUP_MESSAGE = (
     "2. Put your app's key and secret in .env as YAHOO_CONSUMER_KEY and "
     "YAHOO_CONSUMER_SECRET.\n"
     "3. Run: .venv/bin/python -m src.try_league yahoo-login")
+NO_YFPY_MESSAGE = ("Yahoo leagues need Python 3.10 or newer. Install Python 3.12 from "
+                   "python.org, delete the .venv folder, then run the starter again.")
 
 # Yahoo's stat numbers for basketball.
 STAT_IDS = {"0": "GP", "2": "MIN", "3": "FGA", "4": "FGM", "5": "FG%", "6": "FTA", "7": "FTM",
@@ -285,6 +291,8 @@ def load_yahoo_league(league_id: str | int, token_file: Path = TOKEN_FILE,
     if not number.isdigit():
         return Result(ok=False, message="A Yahoo league ID is a number. It's the number after "
                                         "/nba/ in your league's web address.")
+    if YahooFantasySportsQuery is object:
+        return Result(ok=False, message=NO_YFPY_MESSAGE)
     cache = Path(cache_dir) / f"yahoo_{number}.json"
     try:
         query = _make_query(number, _current_token(token_file))

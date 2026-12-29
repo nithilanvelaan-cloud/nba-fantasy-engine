@@ -9,6 +9,9 @@ import requests
 
 from src.adapters import base, espn_adapter, sleeper_adapter, yahoo_adapter
 
+needs_yfpy = pytest.mark.skipif(yahoo_adapter.YahooFantasySportsQuery is object,
+                                reason="yfpy needs Python 3.10 or newer")
+
 
 class Reply:
     def __init__(self, data=None, status=200, text=None):
@@ -349,6 +352,7 @@ def yahoo_session(monkeypatch, reply):
     return calls
 
 
+@needs_yfpy
 def test_yahoo_not_set_up(tmp_path):
     for result in (yahoo_adapter.load_yahoo_league("1", cache_dir=tmp_path),
                    yahoo_adapter.yahoo_login_url()):
@@ -357,6 +361,7 @@ def test_yahoo_not_set_up(tmp_path):
     assert not yahoo_adapter.load_yahoo_league("abc").ok
 
 
+@needs_yfpy
 def test_yahoo_keys_but_not_signed_in(yahoo_keys, tmp_path):
     result = yahoo_adapter.load_yahoo_league("1", token_file=tmp_path / "none.json")
     assert not result.ok and "yahoo-login" in result.message
@@ -367,6 +372,7 @@ def test_yahoo_asks_for_read_only(yahoo_keys):
     assert "scope=fspt-r" in url and "secret" not in url
 
 
+@needs_yfpy
 @pytest.mark.parametrize("reply", [
     Reply({"error": {"description": "Forbidden"}}, status=403),
     Reply({"error": {"description": "additional_authorization_required"}}, status=401),
@@ -379,6 +385,7 @@ def test_yahoo_unapproved_is_asked_once(monkeypatch, yahoo_keys, tmp_path, reply
     assert len(calls) == 1
 
 
+@needs_yfpy
 @pytest.mark.parametrize("reply, words", [
     (Reply({}, status=500), "server trouble"),
     (Reply({}, status=999), "too many requests"),
@@ -466,6 +473,7 @@ class FakeYahooQuery:
             type="add", destination_team_key="428.l.1.t.2"))])]
 
 
+@needs_yfpy
 def test_yahoo_builds_league(monkeypatch, yahoo_keys, tmp_path):
     monkeypatch.setattr(yahoo_adapter, "_make_query", lambda *a: FakeYahooQuery())
     result = yahoo_adapter.load_yahoo_league(
