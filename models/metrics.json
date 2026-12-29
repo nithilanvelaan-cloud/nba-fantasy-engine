@@ -1,0 +1,34 @@
+{
+  "trained_on": "2026-12-28",
+  "model": "xgboost",
+  "model_selection": {
+    "xgboost": {
+      "brier": 0.2226,
+      "log_loss": 0.63377
+    },
+    "hist_gradient_boosting": {
+      "brier": 0.22306,
+      "log_loss": 0.6348
+    }
+  },
+  "test_games": "2026-27 games (model trained on 2025-26 only)",
+  "train_shots": 144917,
+  "test_shots": 83153,
+  "test": {
+    "model": {
+      "brier": 0.22453,
+      "log_loss": 0.63828
+    },
+    "baseline_league_average": {
+      "brier": 0.24851,
+      "log_loss": 0.69016
+    },
+    "baseline_2pt_vs_3pt": {
+      "brier": 0.24015,
+      "log_loss": 0.67319
+    }
+  },
+  "test_average_predicted_fg": 0.4699,
+  "test_actual_fg": 0.4605,
+  "saved_model_shots": 228070
+}

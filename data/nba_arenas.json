@@ -1,0 +1,40 @@
+{
+  "note": "Elevations are approximate feet. utc_offset is standard time. home_factor is an estimate.",
+  "arenas": {
+    "ATL": {"city": "Atlanta", "elevation_ft": 1050, "utc_offset": -5, "home_factor": 0.01},
+    "BOS": {"city": "Boston", "elevation_ft": 20, "utc_offset": -5, "home_factor": 0.012},
+    "BKN": {"city": "Brooklyn", "elevation_ft": 30, "utc_offset": -5, "home_factor": 0.008},
+    "CHA": {"city": "Charlotte", "elevation_ft": 750, "utc_offset": -5, "home_factor": 0.008},
+    "CHI": {"city": "Chicago", "elevation_ft": 595, "utc_offset": -6, "home_factor": 0.01},
+    "CLE": {"city": "Cleveland", "elevation_ft": 650, "utc_offset": -5, "home_factor": 0.01},
+    "DAL": {"city": "Dallas", "elevation_ft": 430, "utc_offset": -6, "home_factor": 0.01},
+    "DEN": {"city": "Denver", "elevation_ft": 5280, "utc_offset": -7, "home_factor": 0.015},
+    "DET": {"city": "Detroit", "elevation_ft": 600, "utc_offset": -5, "home_factor": 0.01},
+    "GSW": {"city": "San Francisco", "elevation_ft": 10, "utc_offset": -8, "home_factor": 0.012},
+    "HOU": {"city": "Houston", "elevation_ft": 50, "utc_offset": -6, "home_factor": 0.01},
+    "IND": {"city": "Indianapolis", "elevation_ft": 715, "utc_offset": -5, "home_factor": 0.01},
+    "LAC": {"city": "Inglewood", "elevation_ft": 100, "utc_offset": -8, "home_factor": 0.008},
+    "LAL": {"city": "Los Angeles", "elevation_ft": 270, "utc_offset": -8, "home_factor": 0.01},
+    "MEM": {"city": "Memphis", "elevation_ft": 260, "utc_offset": -6, "home_factor": 0.01},
+    "MIA": {"city": "Miami", "elevation_ft": 5, "utc_offset": -5, "home_factor": 0.01},
+    "MIL": {"city": "Milwaukee", "elevation_ft": 610, "utc_offset": -6, "home_factor": 0.01},
+    "MIN": {"city": "Minneapolis", "elevation_ft": 830, "utc_offset": -6, "home_factor": 0.01},
+    "NOP": {"city": "New Orleans", "elevation_ft": 3, "utc_offset": -6, "home_factor": 0.008},
+    "NYK": {"city": "New York", "elevation_ft": 35, "utc_offset": -5, "home_factor": 0.012},
+    "OKC": {"city": "Oklahoma City", "elevation_ft": 1200, "utc_offset": -6, "home_factor": 0.012},
+    "ORL": {"city": "Orlando", "elevation_ft": 100, "utc_offset": -5, "home_factor": 0.01},
+    "PHI": {"city": "Philadelphia", "elevation_ft": 40, "utc_offset": -5, "home_factor": 0.01},
+    "PHX": {"city": "Phoenix", "elevation_ft": 1090, "utc_offset": -7, "home_factor": 0.01},
+    "POR": {"city": "Portland", "elevation_ft": 50, "utc_offset": -8, "home_factor": 0.01},
+    "SAC": {"city": "Sacramento", "elevation_ft": 30, "utc_offset": -8, "home_factor": 0.01},
+    "SAS": {"city": "San Antonio", "elevation_ft": 650, "utc_offset": -6, "home_factor": 0.01},
+    "TOR": {"city": "Toronto", "elevation_ft": 250, "utc_offset": -5, "home_factor": 0.01},
+    "UTA": {"city": "Salt Lake City", "elevation_ft": 4226, "utc_offset": -7, "home_factor": 0.012},
+    "WAS": {"city": "Washington", "elevation_ft": 25, "utc_offset": -5, "home_factor": 0.008}
+  },
+  "neutral_sites": {
+    "Mexico City": {"elevation_ft": 7350, "utc_offset": -6},
+    "Paris": {"elevation_ft": 115, "utc_offset": 1},
+    "Manchester": {"elevation_ft": 125, "utc_offset": 0}
+  }
+}

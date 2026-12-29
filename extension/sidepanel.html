@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NBA Co-Manager</title>
+<style>
+  :root { --bg:#fff; --fg:#161a22; --soft:#5d6675; --card:#f5f6f9; --line:#dde1e8; --accent:#1d5fd1; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12151c; --fg:#e9ecf2; --soft:#9aa4b5; --card:#1b202a; --line:#2c3341; --accent:#7fb0ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:12px; background:var(--bg); color:var(--fg); font:13px/1.45 system-ui,sans-serif; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  h1 { font-size:16px; margin:0; }
+  h2 { font-size:14px; margin:18px 0 6px; }
+  button, select { font:inherit; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:6px; padding:5px 10px; }
+  button { cursor:pointer; }
+  a { color:var(--accent); }
+  .soft { color:var(--soft); font-size:12px; margin:4px 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px; margin:8px 0; }
+  .warn { border-left:4px solid #d97706; padding-left:8px; margin:6px 0; }
+  .tags { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:4px; }
+  .tag { border:1px solid var(--line); border-radius:10px; padding:0 7px; font-size:11px; font-weight:600; }
+  .p1 { background:#c62828; color:#fff; } .p2 { background:#b45309; color:#fff; }
+  ul { margin:4px 0; padding-left:18px; }
+  summary { cursor:pointer; color:var(--accent); }
+  code { display:block; background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:6px; margin:6px 0; user-select:all; word-break:break-all; }
+  label.toggle { display:flex; gap:6px; align-items:center; margin:8px 0; }
+  nav { display:flex; flex-wrap:wrap; gap:4px; position:sticky; top:0; background:var(--bg); padding:6px 0; }
+  nav button { padding:4px 8px; font-size:12px; }
+  nav button[aria-selected="true"] { background:var(--accent); color:var(--bg); font-weight:700; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { text-align:left; padding:3px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .more { width:100%; }
+  dl { margin:4px 0; } dt { font-weight:600; margin-top:6px; } dd { margin:0; word-break:break-word; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>🏀 NBA Co-Manager</h1>
+    <button id="refresh" type="button">Refresh</button>
+  </header>
+  <p class="soft">Read-only advice. It never changes your team.</p>
+  <label class="toggle"><input type="checkbox" id="badges" checked> Show page badges</label>
+  <label class="toggle" id="demo-row" hidden>Demo league:
+    <select id="demo"><option value="points">Points</option><option value="h2h_categories">9-Cat</option></select>
+  </label>
+  <div id="steps" class="card" role="status" hidden></div>
+  <main id="out"></main>
+  <script src="common.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

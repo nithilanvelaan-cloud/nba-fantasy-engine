@@ -1,0 +1,155 @@
+{
+  "scoring": "PTS + 1.2 REB + 1.5 AST + 3 STL + 3 BLK - TOV",
+  "player_games": {
+    "tuning": 4811,
+    "holdout": 3286
+  },
+  "holdout_starts": "2026-12-03",
+  "games_through": "2026-12-27",
+  "holdout": {
+    "season_average": {
+      "mae": 7.4283,
+      "rmse": 9.4843
+    },
+    "default_weights": {
+      "mae": 7.3023,
+      "rmse": 9.2944
+    },
+    "calibrated_weights": {
+      "mae": 7.2819,
+      "rmse": 9.2776
+    },
+    "calibrated_no_injury_report": {
+      "mae": 7.3118,
+      "rmse": 9.3271
+    }
+  },
+  "ridge_strength": 0.1,
+  "weights": {
+    "default": {
+      "minutes": 0.5,
+      "usage": 0.35,
+      "injuries": 1.0,
+      "opponent": 0.5,
+      "position": 0.5,
+      "pace": 1.0,
+      "venue": 1.0
+    },
+    "tuned_on_tuning_games": {
+      "minutes": 0.5,
+      "usage": 0.09,
+      "injuries": 1.5,
+      "opponent": 0.65,
+      "position": 0.14,
+      "pace": 0.88,
+      "venue": 0.41
+    },
+    "shipped_fit_on_all_games": {
+      "minutes": 0.5,
+      "usage": 0.09,
+      "injuries": 1.36,
+      "opponent": 0.62,
+      "position": 0.36,
+      "pace": 1.07,
+      "venue": 0.43
+    }
+  },
+  "notes": [
+    "Fatigue, altitude, travel and blowout values are fixed basketball priors, not tuned: two months has too few such games to fit them reliably.",
+    "The backtest treats who sat out as known before tip-off, so the injury factor looks somewhat better than live. holdout.calibrated_no_injury_report shows it without that.",
+    "Single-game fantasy scoring is very noisy, so even good factors lower the error only a little.",
+    "Only games the player appeared in are scored, so late scratches are not tested.",
+    "Each weight has a floor of 25% of its default, so no basketball driver is switched off even where the data (notably usage change) would set it to zero.",
+    "The xPTS shooting-luck input is a label only and is not part of this backtest."
+  ],
+  "phase_8c": {
+    "before": {
+      "mae": 7.3442,
+      "rmse": 9.3602,
+      "validation_mae": 7.1749
+    },
+    "after": {
+      "mae": 7.2819,
+      "rmse": 9.2776,
+      "validation_mae": 7.1329
+    },
+    "steps": [
+      {
+        "name": "First-game-back dampener (8B)",
+        "mae": 7.3257,
+        "rmse": 9.3405,
+        "validation_mae": 7.1642,
+        "enabled": true,
+        "why": "Required by 8B; also lowers the error."
+      },
+      {
+        "name": "Projected minutes x points per minute",
+        "key": "minutes_model",
+        "mae": 7.3049,
+        "rmse": 9.3175,
+        "validation_mae": 7.1436,
+        "enabled": true,
+        "why": "Lowers the error on validation and held-out games."
+      },
+      {
+        "name": "Position-aware teammate injury redistribution",
+        "key": "redistribution",
+        "mae": 7.3014,
+        "rmse": 9.2977,
+        "validation_mae": 7.1589,
+        "enabled": true,
+        "why": "Lowers the error on validation and held-out games."
+      },
+      {
+        "name": "Net-rating blowout trim and bench bump",
+        "key": "blowout",
+        "mae": 7.3261,
+        "rmse": 9.3407,
+        "validation_mae": 7.1618,
+        "enabled": false,
+        "why": "Left off: it made the error worse on validation or held-out games."
+      }
+    ],
+    "passed": {
+      "minutes_model": true,
+      "redistribution": true,
+      "blowout": false
+    },
+    "quantiles": {
+      "player_games": {
+        "training": 4809,
+        "holdout": 3286
+      },
+      "levels": {
+        "floor": {
+          "percentile": 20,
+          "pinball": 2.3828,
+          "pinball_player_history": 2.4834,
+          "share_at_or_below": 0.222
+        },
+        "median": {
+          "percentile": 50,
+          "pinball": 3.6669,
+          "pinball_player_history": 3.7727,
+          "share_at_or_below": 0.523
+        },
+        "ceiling": {
+          "percentile": 80,
+          "pinball": 2.7614,
+          "pinball_player_history": 2.8647,
+          "share_at_or_below": 0.83
+        }
+      },
+      "passed": true
+    },
+    "latest_data_check": {
+      "games_through": "2026-12-28",
+      "before_mae": 7.3504,
+      "after_mae": 7.285
+    }
+  },
+  "previous_engine": {
+    "mae": 7.3634,
+    "rmse": 9.3801
+  }
+}

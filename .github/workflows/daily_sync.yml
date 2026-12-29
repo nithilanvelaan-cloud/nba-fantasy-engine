@@ -1,0 +1,63 @@
+# Keeps the NBA data fresh once a day. It only READS public NBA and ESPN feeds.
+# No league IDs, passwords or cookies are used or needed.
+# It commits only the two small data files that git already tracks.
+name: Daily NBA data sync
+
+on:
+  schedule:
+    - cron: "0 14 * * *"   # 14:00 UTC (early morning US), after the night's games
+  workflow_dispatch:        # or press "Run workflow" on GitHub
+
+permissions:
+  contents: write          # lets the last step commit the new data
+
+concurrency:
+  group: daily-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      # Downloads that aren't kept in git are carried between runs here.
+      # (Committed files stay out, so an old cache can't overwrite a newer commit.)
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data/player_games.csv
+            data/training_shots.csv
+          key: nba-data-${{ github.run_id }}
+          restore-keys: nba-data-
+
+      - run: python -m src.sync_daily
+
+      - name: Commit updated NBA data
+        run: |
+          git add data/nba_schedule.json data/recent_shooting.csv
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Daily NBA data sync"
+          git pull --rebase --autostash
+          git push
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-data
+          if-no-files-found: ignore
+          path: |
+            data/sync_status.json
+            data/player_games.csv
+            data/recent_shooting.csv
+            data/nba_schedule.json

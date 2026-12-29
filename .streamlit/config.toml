@@ -1,0 +1,7 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+# Never show a Python traceback to someone using the app.
+showErrorDetails = "none"
+toolbarMode = "minimal"

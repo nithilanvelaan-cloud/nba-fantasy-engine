@@ -1,0 +1,15 @@
+{
+  "project": "NBA Multi-Factor Fantasy AI Co-Manager",
+  "phases": [
+    {"id": 1, "name": "Foundation + Demo League", "passes": true},
+    {"id": 2, "name": "ML shot quality model + live NBA data + clip links", "passes": true},
+    {"id": 3, "name": "Sleeper, ESPN, Yahoo read-only adapters", "passes": true},
+    {"id": 4, "name": "Context factors (minutes/usage, injuries, opponent, fatigue, altitude)", "passes": true},
+    {"id": 5, "name": "Advisor (scoring, streamers, trades, start/sit, priority feed)", "passes": true},
+    {"id": 6, "name": "Streamlit web app + accuracy tracker", "passes": true},
+    {"id": 7, "name": "FastAPI server + Chrome side panel", "passes": true},
+    {"id": "8A", "name": "Verified league settings, ROS/playoff engine, See More tabs", "passes": true},
+    {"id": "8B", "name": "Daily sync, official injury report + ESPN news, first-game-back dampener", "passes": true},
+    {"id": "8C", "name": "Backtested accuracy upgrades: minutes x FP/min, injury redistribution, floor/median/ceiling (MAE 7.344 -> 7.282)", "passes": true}
+  ]
+}

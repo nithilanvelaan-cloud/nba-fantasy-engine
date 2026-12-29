@@ -1,0 +1,39 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+data/yahoo_token.json
+private.json
+token*.json
+*.pem
+.streamlit/secrets.toml
+.claude/
+
+# Your own call log (names the players your league was advised on)
+data/predictions_log.csv
+
+# Saved league data and downloaded caches (can always be re-created)
+data/player_cache.json
+data/cache/
+*.log
+*.tmp
+*.har
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+.DS_Store
+
+# Big training download (re-create with src/fetch_training_data.py)
+data/training_shots.csv
+
+# Box score download (re-create with: python -m src.fetch_game_logs)
+data/player_games.csv
+data/player_games.refresh.csv
+
+# Written by python -m src.sync_daily
+data/sync_status.json
